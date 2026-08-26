@@ -66,4 +66,8 @@ The launchers and macOS installer accept only manifests signed by the applicatio
 
 OCI configuration, session tokens, signing keys, source code, logs, and local runtime data are not published in this binary-release repository.
 
-> OCI Instance Access is an independent utility and is not an Oracle product. Users remain responsible for their OCI credentials, policies, tenancy resources, and operational changes.
+## Disclaimer
+
+This project is an independent community tool published by **TestThingsTech**. It is **not** an Oracle product, and it is not affiliated with, endorsed by, or supported by Oracle. It is provided as-is without warranty.
+
+The same disclaimer applies to other tools published by **TestThingsTech**. Validate this tool in your own environment before production use.
