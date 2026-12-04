@@ -1,73 +1,97 @@
 # OCI Instance Access
 
-OCI Instance Access is a cross-platform desktop utility for quickly opening and managing the graphical console of Oracle Cloud Infrastructure compute instances.
+OCI Instance Access is a local desktop utility for finding Oracle Cloud
+Infrastructure compute instances and opening the access method you need. It
+uses an OCI CLI profile already authenticated on your computer and displays its
+interface in your local browser. No OCI credentials or instance data are sent
+to a third-party application service.
 
-The application runs locally and uses an existing OCI CLI profile with session-token authentication. It discovers instances across accessible compartments and subscribed regions, creates temporary OCI console connections, and displays the graphical VNC console securely in a local browser.
+## What it does
 
-## What it can do
+- Finds instances by compartment, partial display name, full OCID, or assigned
+  OCI Secure Desktop user.
+- Opens VNC console and serial-terminal sessions through temporary OCI console
+  connections.
+- Opens SSH directly or through a compatible OCI Bastion, including
+  port-forwarding fallback when Managed SSH is unavailable.
+- Opens RDP through the operating system's client, directly or through an OCI
+  Bastion port-forwarding session.
+- Keeps multiple instance sessions available while you move between them.
+- Supports SSH file transfer, VNC screen capture, power actions, and boot or
+  block-volume attachment management.
+- Shows access requirements and useful permission errors for the selected OCI
+  profile.
+- Installs updates only after verifying signed manifests and SHA-256 hashes.
 
-- Browse instances by region and compartment.
-- Search subscribed regions using a full instance OCID or partial display name.
-- Find OCI Secure Desktop instances assigned to a user.
-- Open graphical instance consoles through the integrated browser VNC viewer.
-- Start, stop, or force-reboot selected instances without an active console.
-- Display live state for instances in the connection list.
-- View and manage boot and block-volume attachments with state-aware safeguards.
-- Refresh session tokens, switch OCI users and profiles, and identify missing OCI permissions.
-- Automatically update through signed release manifests and SHA-256-verified downloads.
+## Install
 
-## Download and install
-
-No GitHub account is required. Open [Releases](https://github.com/TestThingsTech/oci-instance-access-releases/releases) and download only the entry point for your operating system.
+Open the [Releases page](https://github.com/TestThingsTech/oci-instance-access-releases/releases)
+and use only the entry point for your operating system. The other assets are
+signed installation and automatic-update payloads.
 
 ### Windows
 
-Download and run `OCI-Instance-Access-Launcher.exe`. The launcher is the complete click-to-run entry point; it securely installs or updates the application in the current user's application-data directory and then starts it. A traditional Windows installation is not required.
+Download and run **`OCI-Instance-Access-Launcher.exe`**. It installs or updates
+OCI Instance Access for the current user and then opens the application. A
+traditional Windows installation is not required.
 
 ### macOS
 
-Download `Install-OCI-Instance-Access-macOS.command`. Homebrew is required when Python 3.11 or newer is not already installed. If `brew --version` does not work, install and configure Homebrew first:
+Open Terminal and run this complete block:
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-if [ -x /opt/homebrew/bin/brew ]; then
-  echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> "$HOME/.zprofile"
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-else
-  echo 'eval "$(/usr/local/bin/brew shellenv)"' >> "$HOME/.zprofile"
-  eval "$(/usr/local/bin/brew shellenv)"
-fi
-```
-
-Then install OCI Instance Access:
-
-```bash
-curl -fL -o Install-OCI-Instance-Access-macOS.command "https://github.com/TestThingsTech/oci-instance-access-releases/releases/latest/download/Install-OCI-Instance-Access-macOS.command"
+cd "$HOME/Downloads"
+curl -fL -o Install-OCI-Instance-Access-macOS.command \
+  "https://github.com/TestThingsTech/oci-instance-access-releases/releases/latest/download/Install-OCI-Instance-Access-macOS.command"
 chmod +x Install-OCI-Instance-Access-macOS.command
 ./Install-OCI-Instance-Access-macOS.command
 ```
 
-The remaining release assets—including the Windows application archive, Python wheel, and JSON/signature files—are verified installation and automatic-update payloads. Users do not launch those files directly.
+The installer reuses Python 3.11 or newer when it is already available. If
+Python is missing, it detects an existing Homebrew installation. If needed, it
+asks separately before installing Homebrew and before installing Python 3.12,
+then verifies Python before downloading Instance Access. It does not reinstall
+an existing Homebrew or Python installation.
+
+After installation, open **OCI Instance Access** from `~/Applications`. If it
+does not start, review:
+
+```bash
+tail -n 100 "$HOME/Library/Logs/OCI Instance Access/install.log"
+tail -n 100 "$HOME/Library/Logs/OCI Instance Access/launcher.log"
+```
 
 ## Requirements
 
-- An OCI account and authenticated OCI CLI profile.
-- Permission to read the desired compartments and instances.
-- Additional OCI permissions for console connections, power operations, or volume management.
-- A supported web browser.
+- An OCI account and an authenticated OCI CLI profile.
+- Permission to inspect the desired compartments and instances.
+- Feature-specific OCI permissions for console connections, Bastion sessions,
+  power operations, Secure Desktop discovery, or volume management.
+- A supported browser.
+- For RDP, an operating-system RDP client. On macOS, install Windows App or
+  Microsoft Remote Desktop from the Mac App Store.
 
-The application checks available permissions after authentication and identifies common missing access needed by its features.
+The application checks available access after authentication and identifies
+common permissions required by each feature.
 
 ## Security and privacy
 
-OCI Instance Access runs on the local computer and binds its web interface to `127.0.0.1`. OCI credentials, session tokens, instance information, and console traffic are not sent to a third-party application service.
+The application binds its web interface to `127.0.0.1`. OCI configuration and
+session tokens remain in their normal local OCI locations. Temporary console
+and Bastion keys are kept in process memory, and temporary OCI sessions are
+removed when their corresponding connections close.
 
-The launchers and macOS installer accept only manifests signed by the application's embedded Ed25519 public key. Downloads are restricted to approved GitHub HTTPS hosts and verified with SHA-256 before installation. Archive paths and links are validated before extraction, and the last verified installed version remains available if an update cannot be verified.
-
-OCI configuration, session tokens, signing keys, source code, logs, and local runtime data are not published in this binary-release repository.
+The Windows launcher and macOS installer accept only manifests signed by the
+embedded Ed25519 public key. Downloads are restricted to approved GitHub HTTPS
+hosts and verified with SHA-256 before installation. The last verified version
+remains available when an update cannot be verified.
 
 ## Disclaimer
 
-This project is an independent community tool published by **TestThingsTech**. It is **not** an Oracle product, and it is not affiliated with, endorsed by, or supported by Oracle. It is provided as-is without warranty.
+This project is an independent community tool published by
+**TestThingsTech**. It is **not** an Oracle product, and it is not affiliated
+with, endorsed by, or supported by Oracle. It is provided as-is without
+warranty.
 
-The same disclaimer applies to other tools published by **TestThingsTech**. Validate this tool in your own environment before production use.
+The same disclaimer applies to other tools published by **TestThingsTech**.
+Validate this tool in your own environment before production use.
