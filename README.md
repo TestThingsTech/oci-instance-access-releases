@@ -61,6 +61,20 @@ tail -n 100 "$HOME/Library/Logs/OCI Instance Access/install.log"
 tail -n 100 "$HOME/Library/Logs/OCI Instance Access/launcher.log"
 ```
 
+#### Uninstall from macOS
+
+Quit OCI Instance Access, then run:
+
+```bash
+rm -rf "$HOME/Applications/OCI Instance Access.app"
+rm -rf "$HOME/Library/Application Support/OCI Instance Access"
+rm -rf "$HOME/Library/Logs/OCI Instance Access"
+```
+
+This removes the generated app, its private Python runtime, downloaded
+Instance Access files, and its logs. It does **not** remove Homebrew, Python,
+the OCI CLI, OCI profiles under `~/.oci`, SSH keys, or other user data.
+
 ## Requirements
 
 - An OCI account and an authenticated OCI CLI profile.
