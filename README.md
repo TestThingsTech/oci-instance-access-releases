@@ -1,5 +1,7 @@
 # OCI Instance Access
 
+> **Independent project.** This project is published by **TestThingsTech**. It is not an Oracle product and is not affiliated with, endorsed by, or supported by Oracle. It is provided as-is without warranty.
+
 OCI Instance Access is a local desktop utility for finding Oracle Cloud
 Infrastructure compute instances and opening the access method you need. It
 uses an OCI CLI profile already authenticated on your computer and displays its
@@ -101,8 +103,6 @@ hosts and verified with SHA-256 before installation. The last verified version
 remains available when an update cannot be verified.
 
 ## Disclaimer
-
-> **Independent project.** This project is published by **TestThingsTech**. It is not an Oracle product and is not affiliated with, endorsed by, or supported by Oracle. It is provided as-is without warranty.
 
 The same disclaimer applies to other tools published by **TestThingsTech**.
 Validate this tool in your own environment before production use.
