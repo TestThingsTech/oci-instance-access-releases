@@ -102,7 +102,3 @@ embedded Ed25519 public key. Downloads are restricted to approved GitHub HTTPS
 hosts and verified with SHA-256 before installation. The last verified version
 remains available when an update cannot be verified.
 
-## Disclaimer
-
-The same disclaimer applies to other tools published by **TestThingsTech**.
-Validate this tool in your own environment before production use.
