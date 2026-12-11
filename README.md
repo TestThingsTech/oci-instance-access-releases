@@ -102,10 +102,7 @@ remains available when an update cannot be verified.
 
 ## Disclaimer
 
-This project is an independent community tool published by
-**TestThingsTech**. It is **not** an Oracle product, and it is not affiliated
-with, endorsed by, or supported by Oracle. It is provided as-is without
-warranty.
+> **Independent project.** This project is published by **TestThingsTech**. It is not an Oracle product and is not affiliated with, endorsed by, or supported by Oracle. It is provided as-is without warranty.
 
 The same disclaimer applies to other tools published by **TestThingsTech**.
 Validate this tool in your own environment before production use.
